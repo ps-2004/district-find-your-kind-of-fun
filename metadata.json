@@ -1,0 +1,6 @@
+{
+  "name": "DISTRICT — Find Your Kind of Fun",
+  "description": "Experience discovery, side-by-side comparison, group outing planning, and transparent booking prototype designed to reduce decision fatigue.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
