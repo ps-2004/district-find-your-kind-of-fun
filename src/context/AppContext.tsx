@@ -15,6 +15,7 @@ import {
   UserProfile,
 } from '../types';
 import { DEFAULT_FILTERS } from '../utils/filtering';
+import { applyLiveDates } from '../utils/liveDates';
 import {
   clearAllAppStorage,
   DEFAULT_GUEST_PROFILE,
@@ -218,9 +219,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
+  // Re-anchor catalog dates to the real current date (see utils/liveDates.ts)
+  const todayKey = new Date().toDateString();
+  const liveExperiences = useMemo(
+    () => applyLiveDates(experiences),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [experiences, todayKey]
+  );
+
   const getExperienceById = useCallback(
-    (id: string) => experiences.find((exp) => exp.id === id),
-    [experiences]
+    (id: string) => liveExperiences.find((exp) => exp.id === id),
+    [liveExperiences]
   );
 
   const updateProfile = useCallback(
@@ -731,7 +740,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const value = useMemo<AppContextValue>(
     () => ({
-      experiences,
+      experiences: liveExperiences,
       profile,
       selectedCity,
       setSelectedCity,
@@ -786,7 +795,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       getExperienceById,
     }),
     [
-      experiences,
+      liveExperiences,
       profile,
       selectedCity,
       setSelectedCity,
